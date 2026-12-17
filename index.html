@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Peachy People ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="welcome-container">
+
+    <div class="floating peach">🍑</div>
+    <div class="floating heart">♡</div>
+    <div class="floating sparkle">✦</div>
+
+    <!-- Welcome Screen -->
+    <section class="welcome-card" id="welcomeScreen">
+
+        <p class="top-text">A LITTLE NEW YEAR SURPRISE</p>
+
+        <h1>peachy people <span>♡</span></h1>
+
+        <p class="subtitle">
+            because this bunch deserves something sweet!
+        </p>
+
+        <div class="divider">✿ ─── ✿</div>
+
+        <p class="year">HELLO, 2027!</p>
+
+        <button id="surpriseBtn">
+            open your little surprise →
+        </button>
+
+        <p class="footer-text">made with ♡ for our little bunch</p>
+
+    </section>
+
+    <!-- Envelope Screen -->
+    <section class="envelope-screen hidden" id="envelopeScreen">
+
+        <p class="envelope-heading">psst... something for you! ♡</p>
+
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-letter">
+                <span>💌</span>
+                <p>a little note for you</p>
+            </div>
+        </div>
+
+        <p class="click-text">tap the envelope to open it!</p>
+
+    </section>
+
+    <!-- Letter Screen -->
+    <section class="letter-screen hidden" id="letterScreen">
+
+        <div class="letter-card">
+
+            <p class="letter-date">01 JANUARY 2027 ♡</p>
+
+            <h2>hey, peachy people!</h2>
+
+            <p>
+                Before we step into another year,
+                here's a little reminder that you all
+                are such special people.
+            </p>
+
+            <p>
+                I hope this year brings you lots of
+                opportunities, new experiences,
+                success and countless happy moments.
+            </p>
+
+            <p>
+                Keep doing your thing, keep laughing
+                at the silly stuff and never stop
+                believing in yourselves.
+            </p>
+
+            <h3>Happy New Year, everyone! 🍑</h3>
+
+            <p class="letter-footer">lots of love ♡</p>
+            <button id="continueBtn">
+    one more little surprise →
+</button>
+
+        </div>
+
+    </section>
+    <section class="wish-screen hidden" id="wishScreen">
+
+    <div class="wish-card">
+
+        <span class="wish-icon">🍑</span>
+
+        <h2>a little wish for you</h2>
+
+        <p id="wishMessage">
+            Click below to unwrap a little happiness!
+        </p>
+
+        <button id="wishBtn">
+            unwrap a wish ♡
+        </button>
+
+        <p class="wish-footer">a little positivity goes a long way ✨</p>
+        <button id="finalBtn">
+    okay, one last thing! ♡
+</button>
+    </div>
+
+</section>
+    <!-- Final Celebration Screen -->
+
+<section class="final-screen hidden" id="finalScreen">
+
+    <div class="final-card">
+
+        <span class="final-peach">🍑</span>
+
+        <p class="final-small">HERE'S TO A FRESH START</p>
+
+        <h1>hello, 2027!</h1>
+
+        <p class="final-message">
+            More happiness, more opportunities,
+            more success and lots of little moments
+            worth remembering.
+        </p>
+
+        <h2>Happy New Year, peachy people! ♡</h2>
+
+        <p class="final-footer">
+            so glad to have this bunch around ♡
+        </p>
+
+        <button id="celebrateBtn">
+            celebrate with us! 🎉
+        </button>
+        <button id="galleryBtn" class="secondary-btn">
+    a few more little things ♡
+</button>
+    </div>
+
+    <div id="confettiContainer"></div>
+
+</section>
+    <!-- Gallery and Wishes Screen -->
+
+<section class="gallery-screen hidden" id="galleryScreen">
+
+    <div class="gallery-heading">
+        <p class="top-text">LITTLE MOMENTS, BIG SMILES</p>
+        <h1>our little corner ♡</h1>
+        <p>some memories and a few things to look forward to.</p>
+    </div>
+
+    <!-- Photo Gallery -->
+
+    <h2 class="section-title">little snapshots 📸</h2>
+
+    <div class="photo-gallery">
+
+    <div class="photo-card">
+        <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600"
+            alt="Friends spending time together"
+        >
+        <p>the little happy moments ♡</p>
+    </div>
+
+    <div class="photo-card">
+        <img
+            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600"
+            alt="Friends sharing memories"
+        >
+        <p>random memories worth keeping ♡</p>
+    </div>
+
+    <div class="photo-card">
+        <img
+            src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600"
+            alt="A happy celebration"
+        >
+        <p>the moments that make us smile ♡</p>
+    </div>
+
+</div>
+
+    <!-- 2027 Wishes -->
+
+    <h2 class="section-title">things we hope for in 2027 ✨</h2>
+
+    <div class="hope-grid">
+
+        <div class="hope-card">
+            <span>🌱</span>
+            <h3>New beginnings</h3>
+            <p>Fresh starts and exciting opportunities.</p>
+        </div>
+
+        <div class="hope-card">
+            <span>🎓</span>
+            <h3>Big achievements</h3>
+            <p>May our hard work bring beautiful results.</p>
+        </div>
+
+        <div class="hope-card">
+            <span>☁️</span>
+            <h3>Peaceful days</h3>
+            <p>More happiness and fewer worries.</p>
+        </div>
+
+        <div class="hope-card">
+            <span>🎀</span>
+            <h3>More memories</h3>
+            <p>More fun, laughter and little adventures.</p>
+        </div>
+
+    </div>
+
+    <p class="gallery-footer">
+        that's all for now... stay happy, peachy people! ♡
+    </p>
+    <button id="giftPageBtn">
+    wait, there's more! 🎁
+</button>
+
+</section>
+    <!-- Surprise Gift Screen -->
+
+<section class="gift-screen hidden" id="giftScreen">
+
+    <p class="top-text">A LITTLE SOMETHING FOR YOU</p>
+
+    <h1>pick your little surprise ♡</h1>
+
+    <p class="gift-subtitle">
+        three little boxes, three little surprises!
+    </p>
+
+    <div class="gift-container">
+
+        <div class="gift-box" data-gift="0">
+            <div class="gift-emoji">🎀</div>
+            <p>box no. 01</p>
+        </div>
+
+        <div class="gift-box" data-gift="1">
+            <div class="gift-emoji">🍑</div>
+            <p>box no. 02</p>
+        </div>
+
+        <div class="gift-box" data-gift="2">
+            <div class="gift-emoji">💌</div>
+            <p>box no. 03</p>
+        </div>
+
+    </div>
+
+    <div class="gift-result hidden" id="giftResult">
+
+        <span id="giftResultIcon">🎁</span>
+
+        <h2 id="giftResultTitle"></h2>
+
+        <p id="giftResultMessage"></p>
+
+        <button id="anotherGiftBtn">
+            pick another one ♡
+        </button>
+
+    </div>
+
+    <p class="gift-footer">choose whichever catches your eye! ♡</p>
+
+</section>
+
+</main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
