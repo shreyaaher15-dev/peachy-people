@@ -644,3 +644,138 @@ button:hover {
         padding: 25px 12px;
     }
 }
+/* ===== CHAT BETWEEN FRIENDS ===== */
+
+.chat-section {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.chat-subtitle {
+    color: #b77b91;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.chat-section .section-title {
+    font-size: 30px;
+    color: #684b59;
+    margin-bottom: 15px;
+}
+
+.chat-description {
+    color: #927b85;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.chat-box {
+    background: #fff8fa;
+    padding: 35px 25px;
+    border-radius: 25px;
+    border: 1px solid #f4dce5;
+    box-shadow: 0 8px 25px rgba(180, 130, 150, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Individual messages */
+
+.chat-message {
+    max-width: 75%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    text-align: left;
+    opacity: 0;
+    animation: messageAppear 0.7s ease forwards;
+}
+
+.chat-message span {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #a46e84;
+}
+
+.chat-message p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #594751;
+}
+
+/* Your messages */
+
+.chat-message.you {
+    align-self: flex-end;
+    background: #f9dce7;
+    border-bottom-right-radius: 5px;
+}
+
+/* Friend's messages */
+
+.chat-message.friend {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #f1dce5;
+    border-bottom-left-radius: 5px;
+}
+
+/* Conversation animation */
+
+.chat-message:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.chat-message:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.chat-message:nth-child(3) {
+    animation-delay: 1.7s;
+}
+
+.chat-message:nth-child(4) {
+    animation-delay: 2.4s;
+}
+
+.chat-message:nth-child(5) {
+    animation-delay: 3.1s;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .chat-section {
+        padding: 25px 15px;
+    }
+
+    .chat-box {
+        padding: 25px 15px;
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    .chat-section .section-title {
+        font-size: 24px;
+    }
+}
