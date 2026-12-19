@@ -164,19 +164,19 @@ const gifts = [
     {
         icon: "🌷",
         title: "A little reminder!",
-        message: "You're capable of achieving wonderful things. Believe in yourself, take chances and never underestimate your potential!"
+        message: "Life won't always go as planned, but never forget how capable you are! Keep believing in yourself, and remember there's always someone cheering for you. ♡"
     },
 
     {
         icon: "🍑",
         title: "A little happiness!",
-        message: "May your 2027 be filled with unexpected adventures, silly laughs, good food and countless happy moments!"
+        message: "Here's to more pointless conversations, endless teasing, laughing over the smallest things and making random memories together. May our chats never run out of topics! 😂♡!"
     },
 
     {
         icon: "💌",
         title: "A little wish!",
-        message: "Hope you find exciting opportunities, achieve your goals and have plenty of reasons to be proud of yourself this year!"
+        message: "I hope 2027 brings you happiness, success and everything you're working towards. Through all the ups and downs, may we keep motivating each other and celebrating every little win! ♡"
     }
 
 ];
