@@ -779,3 +779,217 @@ button:hover {
         font-size: 24px;
     }
 }
+/* ===== PEACHY 3D GIFT EXPERIENCE ===== */
+
+.gift-box {
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition:
+        transform 0.45s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.45s ease,
+        background 0.45s ease;
+    box-shadow:
+        0 8px 20px rgba(180, 120, 100, 0.08),
+        0 2px 5px rgba(180, 120, 100, 0.04);
+}
+
+.gift-box:hover {
+    transform:
+        translateY(-12px)
+        rotateX(7deg)
+        rotateY(-5deg)
+        scale(1.03);
+
+    box-shadow:
+        0 22px 35px rgba(180, 120, 100, 0.16),
+        0 8px 15px rgba(180, 120, 100, 0.08);
+
+    background: linear-gradient(
+        145deg,
+        #fffaf6,
+        #fff0e9
+    );
+}
+
+.gift-emoji {
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.gift-box:hover .gift-emoji {
+    transform:
+        translateY(-5px)
+        rotate(12deg)
+        scale(1.15);
+}
+
+.gift-box:active {
+    transform: scale(0.96);
+}
+
+@media (hover: none) {
+    .gift-box:hover {
+        transform: none;
+    }
+
+    .gift-box:active {
+        transform: scale(0.96);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gift-box,
+    .gift-emoji {
+        transition: none;
+    }
+}
+/* ===== PEACHY SMOOTH SCREEN TRANSITIONS ===== */
+
+section {
+    transition: opacity 0.45s ease,
+                transform 0.45s ease;
+}
+
+section:not(.hidden) {
+    animation: peachScreenEnter 0.65s ease both;
+}
+
+@keyframes peachScreenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ===== PEACHY PREMIUM BUTTONS ===== */
+
+button {
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(190, 125, 145, 0.20);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible {
+    outline: 3px solid #d99bb2;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+/* ===== PEACHY SCROLL REVEAL ===== */
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.reveal-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+/* ===== PEACHY MOBILE REFINEMENT ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 600px) {
+
+    section {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    h1 {
+        font-size: clamp(26px, 8vw, 36px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+
+    button {
+        max-width: 100%;
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+    .gift-container {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .gift-box {
+        max-width: 100%;
+    }
+
+    .chat-box {
+        padding: 22px 14px;
+    }
+
+    .chat-message {
+        max-width: 92%;
+    }
+
+}
