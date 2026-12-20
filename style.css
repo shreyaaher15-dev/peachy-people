@@ -8,8 +8,45 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: #fff4ed;
+    background-color: #fff4ed;
+    background-image:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(255, 196, 174, 0.45),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 25%,
+            rgba(255, 218, 188, 0.5),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            rgba(246, 190, 180, 0.4),
+            transparent 50%
+        ),
+        linear-gradient(135deg, #fff4ed, #fff8f1);
+
+    background-size: 180% 180%;
+    background-attachment: fixed;
+
+    animation: peachyAmbient 18s ease-in-out infinite alternate;
+
     color: #79564d;
+}
+
+@keyframes peachyAmbient {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 100%;
+    }
 }
 
 .welcome-container {
@@ -1122,4 +1159,71 @@ button {
     border-radius: 3px;
 
     z-index: 2;
+}
+/* ===== PRESS AND HOLD WISH ===== */
+
+/* ===== PEACHY WISH BUTTON ===== */
+
+.wish-hold-btn {
+    position: relative;
+    width: 240px;
+    min-height: 66px;
+    border: 2px solid #e7b19f;
+    border-radius: 50px;
+    background: #f4c0b2;
+    color: #fffaf7;
+    cursor: pointer;
+    overflow: visible;
+    touch-action: none;
+    transition: transform 0.25s ease;
+}
+
+.wish-btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.wish-progress {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+    background: conic-gradient(
+        #d98770 var(--progress, 0%),
+        #fff0e9 0
+    );
+    font-size: 19px;
+}
+
+.wish-progress::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #fff7f2;
+    border-radius: 50%;
+}
+
+.wish-progress {
+    isolation: isolate;
+}
+
+.wish-progress::before {
+    z-index: -1;
+}
+
+.wish-hold-btn.is-holding {
+    transform: scale(0.97);
+}
+
+.wish-hold-btn:hover {
+    transform: translateY(-2px);
 }

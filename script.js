@@ -47,13 +47,86 @@ const wishes = [
     "Here's to new beginnings, exciting experiences and good days ahead!"
 ];
 
-wishBtn.addEventListener("click", function () {
+// ===== PRESS AND HOLD WISH UNWRAPPER =====
+
+let holdTimer;
+let holdStart;
+let animationFrame;
+let isHolding = false;
+let wishUnlocked = false;
+
+const holdDuration = 600;
+
+const wishProgress = document.querySelector(".wish-progress");
+
+function updateProgress() {
+    if (!isHolding) return;
+
+    const elapsed = performance.now() - holdStart;
+    const progress = Math.min(elapsed / holdDuration, 1);
+
+    wishProgress.style.setProperty(
+        "--progress",
+        `${progress * 100}%`
+    );
+
+    if (progress >= 1) {
+        unlockWish();
+        return;
+    }
+
+    animationFrame = requestAnimationFrame(updateProgress);
+}
+
+function unlockWish() {
+    isHolding = false;
+    wishUnlocked = true;
+
+    cancelAnimationFrame(animationFrame);
+    clearTimeout(holdTimer);
+
+    wishProgress.style.setProperty("--progress", "100%");
 
     const randomIndex = Math.floor(Math.random() * wishes.length);
-
     wishMessage.textContent = wishes[randomIndex];
 
-});
+    wishBtn.querySelector(".wish-btn-content").textContent =
+        "unwrapped with love ♡";
+
+    if ("vibrate" in navigator) {
+        navigator.vibrate(20);
+    }
+}
+
+function startHolding(event) {
+    if (wishUnlocked || isHolding) return;
+
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    isHolding = true;
+    holdStart = performance.now();
+
+    wishBtn.classList.add("is-holding");
+
+    animationFrame = requestAnimationFrame(updateProgress);
+}
+
+function stopHolding() {
+    if (!isHolding || wishUnlocked) return;
+
+    isHolding = false;
+
+    cancelAnimationFrame(animationFrame);
+    clearTimeout(holdTimer);
+
+    wishProgress.style.setProperty("--progress", "0%");
+    wishBtn.classList.remove("is-holding");
+}
+
+wishBtn.addEventListener("pointerdown", startHolding);
+wishBtn.addEventListener("pointerup", stopHolding);
+wishBtn.addEventListener("pointerleave", stopHolding);
+wishBtn.addEventListener("pointercancel", stopHolding);
 
 continueBtn.addEventListener("click", function () {
 
