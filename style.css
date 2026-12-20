@@ -251,6 +251,8 @@ button:hover {
     border: 1px solid #f1d8cd;
     border-radius: 25px;
     box-shadow: 0 15px 40px rgba(180, 120, 100, 0.12);
+    position: relative;
+    overflow: visible;
 }
 
 .letter-date {
@@ -726,37 +728,73 @@ button:hover {
     border-bottom-left-radius: 5px;
 }
 
-/* Conversation animation */
+/* ===== CHAT MESSAGE APPEARANCE ===== */
 
-.chat-message:nth-child(1) {
-    animation-delay: 0.3s;
+.chat-message {
+    max-width: 75%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease,
+                transform 0.5s ease;
 }
 
-.chat-message:nth-child(2) {
-    animation-delay: 1s;
+.chat-message.chat-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.chat-message:nth-child(3) {
-    animation-delay: 1.7s;
+/* Typing indicator */
+
+.chat-typing {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #f1dce5;
+    border-radius: 18px;
+    border-bottom-left-radius: 5px;
+    padding: 13px 18px;
+    display: flex;
+    gap: 5px;
+    width: fit-content;
 }
 
-.chat-message:nth-child(4) {
-    animation-delay: 2.4s;
+.chat-typing.you {
+    align-self: flex-end;
+    background: #f9dce7;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 5px;
 }
 
-.chat-message:nth-child(5) {
-    animation-delay: 3.1s;
+.chat-typing span {
+    width: 6px;
+    height: 6px;
+    background: #b77b91;
+    border-radius: 50%;
+    animation: typingBounce 0.8s infinite alternate;
 }
 
-@keyframes messageAppear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
+.chat-typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
 
+.chat-typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
     to {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 0.4;
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-message,
+    .chat-typing span {
+        transition: none;
+        animation: none;
     }
 }
 
@@ -992,4 +1030,96 @@ button {
         max-width: 92%;
     }
 
+}
+/* ===== PEACHY SCRATCH-TO-REVEAL ===== */
+
+.scratch-area {
+    position: relative;
+    min-height: 130px;
+    margin: 20px 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff0e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.scratch-area p {
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+#scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    z-index: 2;
+}
+
+#scratchCanvas:active {
+    cursor: grabbing;
+}
+
+.scratch-hint {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    color: #a87568;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+/* ===== FLOATING SCRATCH DECORATIONS ===== */
+
+.scratch-decoration {
+    position: absolute;
+    bottom: 10px;
+    z-index: 4;
+    color: #d99a9c;
+    font-size: 20px;
+    pointer-events: none;
+    animation: scratchFloat 2s ease forwards;
+}
+
+@keyframes scratchFloat {
+    from {
+        opacity: 0;
+        transform: translateY(0) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-100px) scale(1.2);
+    }
+}
+/* ===== PEACHY WASHI TAPE LETTER ===== */
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+
+    width: 95px;
+    height: 27px;
+
+    top: -13px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-5deg);
+
+    background: rgba(245, 216, 190, 0.85);
+
+    border: 1px solid rgba(220, 185, 160, 0.3);
+
+    box-shadow:
+        0 3px 7px rgba(150, 110, 90, 0.12);
+
+    border-radius: 3px;
+
+    z-index: 2;
 }

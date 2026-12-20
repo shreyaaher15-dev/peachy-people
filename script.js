@@ -123,6 +123,7 @@ galleryBtn.addEventListener("click", function () {
 
     finalScreen.classList.add("hidden");
     galleryScreen.classList.remove("hidden");
+    startChatConversation();
 
     window.scrollTo({
         top: 0,
@@ -193,6 +194,7 @@ giftBoxes.forEach(function(box) {
         giftResultMessage.textContent = gift.message;
 
         giftResult.classList.remove("hidden");
+        initializeScratchCard();
 
         giftBoxes.forEach(function(item) {
             item.style.pointerEvents = "none";
@@ -223,3 +225,178 @@ anotherGiftBtn.addEventListener("click", function() {
     });
 
 });
+// ===== PEACHY SCRATCH CARD =====
+
+function initializeScratchCard() {
+
+    const canvas = document.getElementById("scratchCanvas");
+    const hint = document.querySelector(".scratch-hint");
+
+    const ctx = canvas.getContext("2d");
+
+const area = document.getElementById("scratchArea");
+
+// Reset foil for every new gift
+canvas.style.display = "block";
+canvas.style.opacity = "1";
+
+hint.style.display = "block";
+hint.style.opacity = "1";
+
+    const width = area.clientWidth;
+    const height = area.clientHeight;
+
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Create soft peach foil
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+
+    gradient.addColorStop(0, "#f6d9cb");
+    gradient.addColorStop(0.5, "#fbe8dc");
+    gradient.addColorStop(1, "#edc9b9");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    let scratching = false;
+    let revealed = false;
+
+    function scratch(event) {
+
+        if (!scratching || revealed) return;
+
+        const rect = canvas.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        ctx.globalCompositeOperation = "destination-out";
+
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalCompositeOperation = "source-over";
+
+        checkReveal();
+    }
+
+    function checkReveal() {
+
+        const pixels = ctx.getImageData(
+            0, 0, canvas.width, canvas.height
+        ).data;
+
+        let transparent = 0;
+        let total = 0;
+
+        for (let i = 3; i < pixels.length; i += 40) {
+
+            total++;
+
+            if (pixels[i] === 0) {
+                transparent++;
+            }
+
+        }
+
+        if (transparent / total > 0.45) {
+
+            revealed = true;
+            // Floating hearts and sparkles
+["♡", "✨", "♡", "✧", "✨"].forEach((symbol, index) => {
+
+    const decoration = document.createElement("span");
+
+    decoration.textContent = symbol;
+    decoration.classList.add("scratch-decoration");
+
+    decoration.style.left = (15 + index * 17) + "%";
+    decoration.style.animationDelay = (index * 0.15) + "s";
+
+    area.appendChild(decoration);
+
+    setTimeout(() => decoration.remove(), 2200);
+
+});
+
+            canvas.style.transition = "opacity 0.5s ease";
+            canvas.style.opacity = "0";
+
+            hint.style.opacity = "0";
+
+            setTimeout(() => {
+                canvas.style.display = "none";
+                hint.style.display = "none";
+            }, 500);
+
+        }
+    }
+
+    canvas.addEventListener("pointerdown", function(event) {
+
+        scratching = true;
+        canvas.setPointerCapture(event.pointerId);
+
+        scratch(event);
+
+    });
+
+    canvas.addEventListener("pointermove", scratch);
+
+    canvas.addEventListener("pointerup", function() {
+        scratching = false;
+    });
+
+    canvas.addEventListener("pointercancel", function() {
+        scratching = false;
+    });
+
+}
+// ===== PEACHY TYPING CONVERSATION =====
+
+async function startChatConversation() {
+
+    const messages = document.querySelectorAll(".chat-message");
+    const chatBox = document.querySelector(".chat-box");
+
+    // Reset messages
+    messages.forEach(message => {
+        message.classList.remove("chat-visible");
+    });
+
+    for (const message of messages) {
+
+        // Create typing indicator
+        const typing = document.createElement("div");
+
+        typing.className = "chat-typing";
+
+        if (message.classList.contains("you")) {
+            typing.classList.add("you");
+        }
+
+        typing.innerHTML = `
+            <span></span>
+            <span></span>
+            <span></span>
+        `;
+
+        chatBox.insertBefore(typing, message);
+
+        // Show typing animation
+        await new Promise(resolve => setTimeout(resolve, 900));
+
+        // Remove typing and reveal message
+        typing.remove();
+
+        message.classList.add("chat-visible");
+
+        await new Promise(resolve => setTimeout(resolve, 650));
+    }
+}
