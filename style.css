@@ -283,11 +283,17 @@ button:hover {
 }
 
 .letter-card {
-    background: #fffaf6;
+    background: rgba(255, 250, 246, 0.72);
     padding: 45px 35px;
-    border: 1px solid #f1d8cd;
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
     border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     box-shadow: 0 15px 40px rgba(180, 120, 100, 0.12);
+
     position: relative;
     overflow: visible;
 }
@@ -520,10 +526,12 @@ button:hover {
 }
 
 .hope-card {
-    background: #fffaf6;
+    background: rgba(255, 250, 246, 0.72);
     padding: 28px 15px;
-    border: 1px solid #f4ded4;
+    border: 1px solid rgba(255, 255, 255, 0.75);
     border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition: 0.3s ease;
 }
 
