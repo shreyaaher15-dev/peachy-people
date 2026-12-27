@@ -235,25 +235,27 @@ const giftResultMessage = document.getElementById("giftResultMessage");
 const anotherGiftBtn = document.getElementById("anotherGiftBtn");
 
 const gifts = [
-
     {
-        icon: "🌷",
-        title: "A little reminder!",
-        message: "Life won't always go as planned, but never forget how capable you are! Keep believing in yourself, and remember there's always someone cheering for you. ♡"
+        icon: "🍕",
+        title: "Your next snack is on me!",
+        message:
+            "CONGRATULATIONS!! You've won one yummy treat from me! Ice cream, snacks or something delicious. We'll decide when we meet! ♡",
+        reward: "FOOD TREAT PASS"
     },
-
     {
-        icon: "🍑",
-        title: "A little happiness!",
-        message: "Here's to more pointless conversations, endless teasing, laughing over the smallest things and making random memories together. May our chats never run out of topics! 😂♡"
+        icon: "☕",
+        title: "Your next coffee is on me!",
+        message:
+            "YOU WON!! ☕😂 One coffee is officially on me! Unlimited random conversations, silly jokes and unnecessary gossip included. Don't forget to claim your treat! ♡",
+        reward: "COFFEE TREAT PASS"
     },
-
     {
-        icon: "💌",
-        title: "A little wish!",
-        message: "I hope 2027 brings you happiness, success and everything you're working towards. Through all the ups and downs, may we keep motivating each other and celebrating every little win! ♡"
+        icon: "🎀",
+        title: "A mystery surprise awaits!",
+        message:
+            "HEHEHE! Something small and sweet is waiting for you. No spoilers! You'll find out when we meet! ♡",
+        reward: "MYSTERY SURPRISE PASS"
     }
-
 ];
 
 giftBoxes.forEach(function(box) {
@@ -474,3 +476,354 @@ async function startChatConversation() {
         await new Promise(resolve => setTimeout(resolve, 650));
     }
 }
+// ===== PEACHY CLAW MACHINE =====
+
+const clawElement = document.getElementById("claw");
+const clawLeftBtn = document.getElementById("clawLeft");
+const clawRightBtn = document.getElementById("clawRight");
+const clawDropBtn = document.getElementById("clawDrop");
+
+const arcadeStatus = document.getElementById("arcadeStatus");
+const arcadeReward = document.getElementById("arcadeReward");
+
+const arcadeRewardIcon =
+    document.getElementById("arcadeRewardIcon");
+
+const arcadeRewardTitle =
+    document.getElementById("arcadeRewardTitle");
+
+const arcadeRewardMessage =
+    document.getElementById("arcadeRewardMessage");
+
+const carriedPrize =
+    document.getElementById("carriedPrize");
+
+const playAgainBtn =
+    document.getElementById("playAgainBtn");
+
+const prizeElements =
+    [...document.querySelectorAll(".arcade-prize")];
+
+const arcadePrizes = [
+    {
+        icon: "🧸",
+        title: "A funny prediction!",
+        message:
+            "Warning! Your 2027 is going to be full of endless teasing, unnecessary conversations and laughing at absolutely nothing! 😂♡"
+    },
+    {
+        icon: "🍑",
+        title: "Your friendship challenge!",
+        message:
+            "Your 2027 challenge: Make one completely random plan together and actually follow through with it! No cancelling allowed! 😂🍑"
+    },
+    {
+        icon: "💌",
+        title: "A secret little note!",
+        message:
+            "No matter how busy life gets, I hope we never run out of random conversations, silly jokes and reasons to cheer each other on. ♡"
+    },
+    {
+        icon: "🎀",
+        title: "You've unlocked a silly dare!",
+        message:
+            "DARE TIME! 😂 Send me your funniest selfie or the most ridiculous message you can think of. No excuses! 🎀"
+    },
+    {
+        icon: "⭐",
+        title: "A bonus New Year wish!",
+        message:
+            "May 2027 surprise you with beautiful opportunities, unexpected happiness and countless little moments worth remembering! ✨♡"
+    }
+];
+
+const clawGame = {
+    x: 50,
+    direction: 0,
+    speed: 45,
+    state: "idle",
+    frame: null,
+    lastTime: null
+};
+
+const wait = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+function renderClaw() {
+    clawElement.style.left = clawGame.x + "%";
+}
+
+function setClawDirection(direction) {
+    if (clawGame.state !== "idle") return;
+
+    clawGame.direction = direction;
+}
+
+function stopClaw() {
+    clawGame.direction = 0;
+}
+
+function updateClaw(timestamp) {
+    if (clawGame.lastTime === null) {
+        clawGame.lastTime = timestamp;
+    }
+
+    const delta = Math.min(
+        (timestamp - clawGame.lastTime) / 1000,
+        0.05
+    );
+
+    clawGame.lastTime = timestamp;
+
+    if (clawGame.state === "idle") {
+        clawGame.x +=
+            clawGame.direction * clawGame.speed * delta;
+
+        clawGame.x = Math.max(
+            8,
+            Math.min(92, clawGame.x)
+        );
+
+        renderClaw();
+    }
+
+    clawGame.frame = requestAnimationFrame(updateClaw);
+}
+
+function animateClaw(keyframes, duration) {
+    const animation = clawElement.animate(
+        keyframes,
+        {
+            duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    );
+
+    return animation.finished;
+}
+
+function findPrize() {
+    const glass =
+        document.getElementById("arcadeGlass");
+
+    const glassRect = glass.getBoundingClientRect();
+
+    const clawX =
+        glassRect.left +
+        (clawGame.x / 100) * glassRect.width;
+
+    let closest = null;
+    let distance = Infinity;
+
+    prizeElements.forEach((element, index) => {
+        if (element.hidden) return;
+
+        const rect = element.getBoundingClientRect();
+
+        const prizeX = rect.left + rect.width / 2;
+        const difference = Math.abs(clawX - prizeX);
+
+        if (difference < distance) {
+            distance = difference;
+            closest = index;
+        }
+    });
+
+    return distance <= 22 ? closest : null;
+}
+
+function setControlsDisabled(disabled) {
+    clawLeftBtn.disabled = disabled;
+    clawRightBtn.disabled = disabled;
+    clawDropBtn.disabled = disabled;
+}
+
+async function dropClaw() {
+    if (clawGame.state !== "idle") return;
+
+    clawGame.state = "dropping";
+    stopClaw();
+    setControlsDisabled(true);
+
+    arcadeStatus.textContent = "Dropping the claw... 👀";
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const duration = reducedMotion ? 1 : 700;
+
+    const prizeIndex = findPrize();
+
+    const glass = document.getElementById("arcadeGlass");
+
+    const dropDistance = Math.max(
+        80,
+        glass.clientHeight - 135
+    );
+
+    await animateClaw(
+        [
+            { transform: "translateX(-50%) translateY(0)" },
+            {
+                transform:
+                    `translateX(-50%) translateY(${dropDistance}px)`
+            }
+        ],
+        duration
+    );
+
+    clawGame.state = "grabbing";
+    arcadeStatus.textContent = "Trying to grab... 🧸";
+
+    if (!reducedMotion) await wait(300);
+
+    if (prizeIndex !== null) {
+        carriedPrize.textContent =
+            arcadePrizes[prizeIndex].icon;
+
+        prizeElements[prizeIndex].hidden = true;
+    }
+
+    clawGame.state = "lifting";
+
+    await animateClaw(
+        [
+            {
+                transform:
+                    `translateX(-50%) translateY(${dropDistance}px)`
+            },
+            { transform: "translateX(-50%) translateY(0)" }
+        ],
+        duration
+    );
+
+    if (prizeIndex === null) {
+        arcadeStatus.textContent =
+            "BROOO, so close! Try again! 😂";
+
+        clawGame.state = "idle";
+        setControlsDisabled(false);
+        return;
+    }
+
+    clawGame.state = "delivering";
+    arcadeStatus.textContent = "You caught something! 🎉";
+
+    const startX = clawGame.x;
+    const chuteX = 10;
+
+    await animateClaw(
+        [
+            { left: startX + "%" },
+            { left: chuteX + "%" }
+        ],
+        duration
+    );
+
+    clawGame.x = chuteX;
+    clawElement.style.left = chuteX + "%";
+
+    carriedPrize.textContent = "";
+
+    showArcadeReward(prizeIndex);
+
+    clawGame.state = "won";
+}
+
+function showArcadeReward(index) {
+    const prize = arcadePrizes[index];
+
+    arcadeRewardIcon.textContent = prize.icon;
+    arcadeRewardTitle.textContent = prize.title;
+    arcadeRewardMessage.textContent = prize.message;
+
+    arcadeReward.classList.remove("hidden");
+}
+
+function resetArcade() {
+    clawGame.state = "idle";
+    clawGame.x = 50;
+    clawGame.direction = 0;
+
+    clawElement.getAnimations().forEach(
+        animation => animation.cancel()
+    );
+
+    clawElement.style.transform = "translateX(-50%)";
+    clawElement.style.left = "50%";
+
+    carriedPrize.textContent = "";
+
+    prizeElements.forEach(element => {
+        element.hidden = false;
+    });
+
+    arcadeReward.classList.add("hidden");
+
+    arcadeStatus.textContent =
+        "Ready for another little surprise? ♡";
+
+    setControlsDisabled(false);
+}
+
+// Mobile and mouse controls
+
+function bindMovement(button, direction) {
+    button.addEventListener("pointerdown", event => {
+        button.setPointerCapture(event.pointerId);
+        setClawDirection(direction);
+    });
+
+    button.addEventListener("pointerup", stopClaw);
+    button.addEventListener("pointercancel", stopClaw);
+    button.addEventListener("lostpointercapture", stopClaw);
+}
+
+bindMovement(clawLeftBtn, -1);
+bindMovement(clawRightBtn, 1);
+
+clawDropBtn.addEventListener("click", dropClaw);
+
+playAgainBtn.addEventListener("click", resetArcade);
+
+// Keyboard controls
+
+document.addEventListener("keydown", event => {
+    if (
+        galleryScreen.classList.contains("hidden") ||
+        clawGame.state !== "idle"
+    ) return;
+
+    if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setClawDirection(-1);
+    }
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setClawDirection(1);
+    }
+
+    if (
+        event.code === "Space" &&
+        document.activeElement === document.body
+    ) {
+        event.preventDefault();
+        dropClaw();
+    }
+});
+
+document.addEventListener("keyup", event => {
+    if (
+        event.key === "ArrowLeft" ||
+        event.key === "ArrowRight"
+    ) {
+        stopClaw();
+    }
+});
+
+window.addEventListener("blur", stopClaw);
+
+clawGame.frame = requestAnimationFrame(updateClaw);

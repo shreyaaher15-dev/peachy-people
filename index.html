@@ -218,39 +218,108 @@
     </div>
     <!-- 2027 Wishes -->
 
-    <h2 class="section-title">Things we hope for in 2027 ✨</h2>
+<!-- ===== PEACHY CLAW MACHINE ===== -->
 
-    <div class="hope-grid">
+<div class="arcade-section" id="arcadeSection">
 
-        <div class="hope-card">
-            <span>🌱</span>
-            <h3>New beginnings</h3>
-            <p>Fresh starts and exciting opportunities.</p>
+    <p class="arcade-small">WELCOME TO PEACHY ARCADE ♡</p>
+
+    <h2 class="section-title">
+        Catch a little happiness 🍑
+    </h2>
+
+    <p class="arcade-description">
+        Move the claw, catch a surprise
+        and discover what 2027 has for you!
+    </p>
+
+    <div class="arcade-machine">
+
+        <div class="arcade-header">
+            🍑 PEACHY CLAW CLUB ♡
         </div>
 
-        <div class="hope-card">
-            <span>🎓</span>
-            <h3>Big achievements</h3>
-            <p>May our hard work bring beautiful results.</p>
+        <div class="arcade-glass" id="arcadeGlass">
+
+            <div class="claw-track">
+
+                <div class="claw" id="claw">
+                    <div class="claw-cable"></div>
+                    <div class="claw-head">🪝</div>
+                    <span id="carriedPrize"></span>
+                </div>
+
+            </div>
+
+            <div class="arcade-prizes">
+
+    <div class="arcade-prize" data-prize="0">🧸</div>
+
+    <div class="arcade-prize" data-prize="1">🍑</div>
+
+    <div class="arcade-prize" data-prize="2">💌</div>
+
+    <div class="arcade-prize" data-prize="3">🎀</div>
+
+    <div class="arcade-prize" data-prize="4">⭐</div>
+
+    </div>
+
+            <div class="arcade-floor"></div>
+
         </div>
 
-        <div class="hope-card">
-            <span>☁️</span>
-            <h3>Peaceful days</h3>
-            <p>More happiness and fewer worries.</p>
+        <div class="arcade-display"
+             id="arcadeStatus"
+             aria-live="polite">
+            Ready to catch something cute? ♡
         </div>
 
-        <div class="hope-card">
-            <span>🎀</span>
-            <h3>More memories</h3>
-            <p>More fun, laughter and little adventures.</p>
+        <div class="arcade-controls">
+
+            <button id="clawLeft"
+                    aria-label="Move claw left">
+                ◀
+            </button>
+
+            <button id="clawDrop">
+                DROP 🎯
+            </button>
+
+            <button id="clawRight"
+                    aria-label="Move claw right">
+                ▶
+            </button>
+
+        </div>
+
+        <p class="arcade-instructions">
+            Hold ◀ or ▶ to move, then press DROP!
+        </p>
+
+        <div class="arcade-reward hidden"
+             id="arcadeReward">
+
+            <span id="arcadeRewardIcon">🎁</span>
+
+            <h3 id="arcadeRewardTitle"></h3>
+
+            <p id="arcadeRewardMessage"></p>
+
+            <button id="playAgainBtn">
+                play again ↻
+            </button>
+
         </div>
 
     </div>
 
-    <p class="gallery-footer">
-        that's all for now... stay happy! ♡
+    <p class="arcade-footer">
+        A little fun before your final gifts ♡
     </p>
+
+</div>
+
     <button id="giftPageBtn">
     wait, there's more! 🎁
 </button>
@@ -262,11 +331,12 @@
 
     <p class="top-text">A LITTLE SOMETHING FOR YOU</p>
 
-    <h1>pick your little surprise ♡</h1>
+    <h1>pick your little treat ♡</h1>
 
     <p class="gift-subtitle">
-        three little boxes, three little surprises!
+    three mystery boxes, one little treat from me! ♡
     </p>
+
 
     <div class="gift-container">
 
