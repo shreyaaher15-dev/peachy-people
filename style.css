@@ -6,34 +6,57 @@
     box-sizing: border-box;
 }
 
+
 body {
     font-family: 'DM Sans', sans-serif;
-    background-color: #fff4ed;
+
+    background-color: #fff1eb;
     background-image:
         radial-gradient(
-            ellipse at 15% 20%,
-            rgba(255, 196, 174, 0.45),
+            ellipse at 12% 18%,
+            rgba(255, 183, 158, 0.42),
             transparent 45%
         ),
         radial-gradient(
-            ellipse at 85% 25%,
-            rgba(255, 218, 188, 0.5),
-            transparent 45%
+            ellipse at 85% 20%,
+            rgba(248, 190, 211, 0.38),
+            transparent 46%
         ),
         radial-gradient(
-            ellipse at 50% 85%,
-            rgba(246, 190, 180, 0.4),
-            transparent 50%
+            ellipse at 75% 85%,
+            rgba(207, 190, 235, 0.22),
+            transparent 48%
         ),
-        linear-gradient(135deg, #fff4ed, #fff8f1);
+        radial-gradient(
+            ellipse at 20% 85%,
+            rgba(255, 211, 190, 0.35),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #fff1eb,
+            #fff5ef
+        );
 
-    background-size: 180% 180%;
+    background-size: 200% 200%;
     background-attachment: fixed;
-
-    animation: peachyAmbient 18s ease-in-out infinite alternate;
+    animation: peachyAurora 22s ease-in-out infinite alternate;
 
     color: #79564d;
 }
+
+@keyframes peachyAurora {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 60%;
+    }
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
 
 @keyframes peachyAmbient {
     0% {
