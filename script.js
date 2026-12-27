@@ -13,19 +13,20 @@ surpriseBtn.addEventListener("click", function () {
 
 });
 
-// Step 2: Open envelope
+
 envelope.addEventListener("click", function () {
+
+    if (envelope.classList.contains("open")) return;
 
     envelope.classList.add("open");
 
     setTimeout(function () {
-
         envelopeScreen.classList.add("hidden");
         letterScreen.classList.remove("hidden");
-
-    }, 1000);
+    }, 1600);
 
 });
+
 const wishScreen = document.getElementById("wishScreen");
 const wishBtn = document.getElementById("wishBtn");
 const wishMessage = document.getElementById("wishMessage");

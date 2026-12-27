@@ -250,10 +250,25 @@ button:hover {
     box-shadow: 0 12px 30px rgba(150, 90, 80, 0.15);
 }
 
+
+.envelope {
+    width: 230px;
+    height: 150px;
+    position: relative;
+    margin: auto;
+    background: #e8a99b;
+    cursor: pointer;
+    border-radius: 5px;
+    perspective: 900px;
+    box-shadow: 0 14px 32px rgba(150, 90, 80, 0.18);
+    transition: box-shadow 0.8s ease;
+}
+
 .envelope-back {
     position: absolute;
     inset: 0;
     background: #e8a99b;
+    z-index: 1;
 }
 
 .envelope-flap {
@@ -263,9 +278,10 @@ button:hover {
     border-left: 115px solid transparent;
     border-right: 115px solid transparent;
     border-top: 90px solid #cf897c;
-    transform-origin: top;
-    transition: transform 0.5s ease;
-    z-index: 3;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+    z-index: 4;
 }
 
 .envelope-letter {
@@ -279,7 +295,10 @@ button:hover {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: transform 0.5s ease;
+    border-radius: 3px;
+    box-shadow: 0 3px 8px rgba(100, 60, 50, 0.08);
+    z-index: 2;
+    transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
 }
 
 .envelope-letter span {
@@ -291,13 +310,19 @@ button:hover {
     margin-top: 8px;
 }
 
+.envelope.open {
+    box-shadow: 0 22px 45px rgba(150, 90, 80, 0.22);
+}
+
 .envelope.open .envelope-flap {
     transform: rotateX(180deg);
 }
 
 .envelope.open .envelope-letter {
-    transform: translateY(-75px);
+    transform: translateY(-85px);
+    transition-delay: 0.45s;
 }
+
 
 .click-text {
     margin-top: 35px;
@@ -1260,4 +1285,24 @@ button {
         animation: none;
         background-position: center;
     }
+}
+/* Handwritten letter typography */
+
+.letter-card > p:not(.letter-date):not(.letter-footer) {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    line-height: 1.5;
+    color: #79564d;
+}
+
+.letter-card h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: #bd7d70;
+}
+
+.letter-card h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #bd7d70;
 }
