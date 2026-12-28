@@ -110,32 +110,104 @@
         </div>
 
     </section>
-    <section class="wish-screen hidden" id="wishScreen">
+<!-- ===== MAGICAL FIREFLY WISH JAR ===== -->
 
-    <div class="wish-card">
+<section class="wish-screen hidden" id="wishScreen">
 
-        <span class="wish-icon">🍑</span>
+    <div class="wish-card firefly-wish-card">
 
-        <h2>A little wish for you</h2>
-
-        <p id="wishMessage">
-            Click below to unwrap a little happiness!
+        <p class="firefly-small">
+            A LITTLE MAGIC FOR YOU ♡
         </p>
 
-        <button id="wishBtn" class="wish-hold-btn">
-    <span class="wish-btn-content">
-        <span class="wish-progress">🍑</span>
-        <span>hold to unwrap ♡</span>
-    </span>
-</button>
+        <h2>catch a little wish ✨</h2>
 
-        <p class="wish-footer">a little positivity goes a long way ✨</p>
-        <button id="finalBtn">
-    okay, one last thing! ♡
-</button>
+        <p class="firefly-description" id="fireflyInstruction">
+            seven little lights, one special wish for you ♡
+        </p>
+
+        <!-- Magical glass jar -->
+
+        <div class="firefly-scene">
+
+            <div class="firefly-jar" id="fireflyJar">
+
+                <!-- Cork -->
+                <button
+                    type="button"
+                    class="jar-cork"
+                    id="jarCork"
+                    aria-label="Open the magical wish jar">
+                </button>
+
+                <!-- Glass jar -->
+
+                <div class="jar-glass">
+
+                    <div class="jar-shine"></div>
+
+                    <div class="fireflies" id="fireflies">
+
+                        <button type="button" class="firefly" data-firefly="0"
+                                aria-label="Catch firefly 1"></button>
+
+                        <button type="button" class="firefly" data-firefly="1"
+                                aria-label="Catch firefly 2"></button>
+
+                        <button type="button" class="firefly" data-firefly="2"
+                                aria-label="Catch firefly 3"></button>
+
+                        <button type="button" class="firefly" data-firefly="3"
+                                aria-label="Catch firefly 4"></button>
+
+                        <button type="button" class="firefly" data-firefly="4"
+                                aria-label="Catch firefly 5"></button>
+
+                        <button type="button" class="firefly" data-firefly="5"
+                                aria-label="Catch firefly 6"></button>
+
+                        <button type="button" class="firefly" data-firefly="6"
+                                aria-label="Catch firefly 7"></button>
+
+                    </div>
+
+                </div>
+
+                <div class="jar-base"></div>
+
+            </div>
+
+        </div>
+
+        <p class="firefly-hint" id="fireflyHint">
+            tap the cork to release a little magic ✨
+        </p>
+
+        <!-- Revealed wish -->
+
+        <div
+            class="firefly-wish-result hidden"
+            id="fireflyWishResult"
+            aria-live="polite">
+
+            <span class="wish-reveal-icon">✨</span>
+
+            <h3>a little wish for you ♡</h3>
+
+            <p id="wishMessage"></p>
+
+        </div>
+
+        <!-- Continue button -->
+
+        <button id="finalBtn" class="hidden">
+            okay, one last thing! ♡
+        </button>
+
     </div>
 
 </section>
+
     <!-- Final Celebration Screen -->
 
 <section class="final-screen hidden" id="finalScreen">
@@ -241,15 +313,40 @@
 
         <div class="arcade-glass" id="arcadeGlass">
 
-            <div class="claw-track">
+<div class="claw-track">
 
-                <div class="claw" id="claw">
-                    <div class="claw-cable"></div>
-                    <div class="claw-head">🪝</div>
-                    <span id="carriedPrize"></span>
+    <div class="claw" id="claw">
+
+        <!-- Cable connected to the top -->
+        <div class="claw-cable" id="clawCable"></div>
+
+        <!-- Moving mechanical claw -->
+        <div class="claw-assembly" id="clawAssembly">
+
+            <div class="claw-head">
+
+                <div class="claw-top"></div>
+
+                <div class="claw-arms">
+
+                    <div class="claw-arm arm-left"></div>
+
+                    <div class="claw-arm arm-center"></div>
+
+                    <div class="claw-arm arm-right"></div>
+
                 </div>
 
             </div>
+
+            <!-- Prize carried by claw -->
+            <span id="carriedPrize"></span>
+
+        </div>
+
+    </div> <!-- End claw -->
+
+</div> <!-- End claw-track -->
 
             <div class="arcade-prizes">
 
@@ -266,8 +363,9 @@
     </div>
 
             <div class="arcade-floor"></div>
+            </div> <!-- End arcadeGlass -->
 
-        </div>
+        
 
         <div class="arcade-display"
              id="arcadeStatus"

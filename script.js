@@ -28,7 +28,6 @@ envelope.addEventListener("click", function () {
 });
 
 const wishScreen = document.getElementById("wishScreen");
-const wishBtn = document.getElementById("wishBtn");
 const wishMessage = document.getElementById("wishMessage");
 const continueBtn = document.getElementById("continueBtn");
 
@@ -50,84 +49,6 @@ const wishes = [
 
 // ===== PRESS AND HOLD WISH UNWRAPPER =====
 
-let holdTimer;
-let holdStart;
-let animationFrame;
-let isHolding = false;
-let wishUnlocked = false;
-
-const holdDuration = 600;
-
-const wishProgress = document.querySelector(".wish-progress");
-
-function updateProgress() {
-    if (!isHolding) return;
-
-    const elapsed = performance.now() - holdStart;
-    const progress = Math.min(elapsed / holdDuration, 1);
-
-    wishProgress.style.setProperty(
-        "--progress",
-        `${progress * 100}%`
-    );
-
-    if (progress >= 1) {
-        unlockWish();
-        return;
-    }
-
-    animationFrame = requestAnimationFrame(updateProgress);
-}
-
-function unlockWish() {
-    isHolding = false;
-    wishUnlocked = true;
-
-    cancelAnimationFrame(animationFrame);
-    clearTimeout(holdTimer);
-
-    wishProgress.style.setProperty("--progress", "100%");
-
-    const randomIndex = Math.floor(Math.random() * wishes.length);
-    wishMessage.textContent = wishes[randomIndex];
-
-    wishBtn.querySelector(".wish-btn-content").textContent =
-        "unwrapped with love ♡";
-
-    if ("vibrate" in navigator) {
-        navigator.vibrate(20);
-    }
-}
-
-function startHolding(event) {
-    if (wishUnlocked || isHolding) return;
-
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-
-    isHolding = true;
-    holdStart = performance.now();
-
-    wishBtn.classList.add("is-holding");
-
-    animationFrame = requestAnimationFrame(updateProgress);
-}
-
-function stopHolding() {
-    if (!isHolding || wishUnlocked) return;
-
-    isHolding = false;
-
-    cancelAnimationFrame(animationFrame);
-    clearTimeout(holdTimer);
-
-    wishProgress.style.setProperty("--progress", "0%");
-    wishBtn.classList.remove("is-holding");
-}
-
-wishBtn.addEventListener("pointerdown", startHolding);
-wishBtn.addEventListener("pointerup", stopHolding);
-wishBtn.addEventListener("pointerleave", stopHolding);
-wishBtn.addEventListener("pointercancel", stopHolding);
 
 continueBtn.addEventListener("click", function () {
 
@@ -479,6 +400,10 @@ async function startChatConversation() {
 // ===== PEACHY CLAW MACHINE =====
 
 const clawElement = document.getElementById("claw");
+const clawCable = document.getElementById("clawCable");
+
+const clawAssembly =
+    document.getElementById("clawAssembly");
 const clawLeftBtn = document.getElementById("clawLeft");
 const clawRightBtn = document.getElementById("clawRight");
 const clawDropBtn = document.getElementById("clawDrop");
@@ -602,6 +527,50 @@ function animateClaw(keyframes, duration) {
 
     return animation.finished;
 }
+function animateClawVertical(distance, duration) {
+    clawCable.getAnimations().forEach(animation => {
+        animation.cancel();
+});
+
+    clawAssembly.getAnimations().forEach(animation => {
+        animation.cancel();
+});
+
+    const cableAnimation = clawCable.animate(
+        [
+            { height: clawCable.offsetHeight + "px" },
+            { height: (30 + distance) + "px" }
+        ],
+        {
+            duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    );
+
+    const clawAnimation = clawAssembly.animate(
+        [
+            {
+                transform:
+                    "translateX(-50%) translateY(0)"
+            },
+            {
+                transform:
+                    `translateX(-50%) translateY(${distance}px)`
+            }
+        ],
+        {
+            duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    );
+
+    return Promise.all([
+        cableAnimation.finished,
+        clawAnimation.finished
+    ]);
+}
 
 function findPrize() {
     const glass =
@@ -645,6 +614,10 @@ async function dropClaw() {
     clawGame.state = "dropping";
     stopClaw();
     setControlsDisabled(true);
+    // Open the claw arms
+
+    clawElement.classList.remove("closed");
+    clawElement.classList.add("grabbing");
 
     arcadeStatus.textContent = "Dropping the claw... 👀";
 
@@ -663,21 +636,16 @@ async function dropClaw() {
         glass.clientHeight - 135
     );
 
-    await animateClaw(
-        [
-            { transform: "translateX(-50%) translateY(0)" },
-            {
-                transform:
-                    `translateX(-50%) translateY(${dropDistance}px)`
-            }
-        ],
-        duration
-    );
+    await animateClawVertical(dropDistance, duration);
 
     clawGame.state = "grabbing";
     arcadeStatus.textContent = "Trying to grab... 🧸";
+    // Close the claw around the prize
 
-    if (!reducedMotion) await wait(300);
+    clawElement.classList.remove("grabbing");
+    clawElement.classList.add("closed");
+
+    if (!reducedMotion) await wait(450);
 
     if (prizeIndex !== null) {
         carriedPrize.textContent =
@@ -688,16 +656,37 @@ async function dropClaw() {
 
     clawGame.state = "lifting";
 
-    await animateClaw(
+await Promise.all([
+    clawCable.animate(
+        [
+            { height: (30 + dropDistance) + "px" },
+            { height: "30px" }
+        ],
+        {
+            duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    ).finished,
+
+    clawAssembly.animate(
         [
             {
                 transform:
                     `translateX(-50%) translateY(${dropDistance}px)`
             },
-            { transform: "translateX(-50%) translateY(0)" }
+            {
+                transform:
+                    "translateX(-50%) translateY(0)"
+            }
         ],
-        duration
-    );
+        {
+            duration,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    ).finished
+]);
 
     if (prizeIndex === null) {
         arcadeStatus.textContent =
@@ -724,6 +713,11 @@ async function dropClaw() {
 
     clawGame.x = chuteX;
     clawElement.style.left = chuteX + "%";
+
+    // Release the prize
+
+    clawElement.classList.remove("closed");
+    clawElement.classList.add("grabbing");
 
     carriedPrize.textContent = "";
 
@@ -766,6 +760,18 @@ function resetArcade() {
         "Ready for another little surprise? ♡";
 
     setControlsDisabled(false);
+    clawElement.classList.remove("grabbing", "closed");
+    clawCable.getAnimations().forEach(
+    animation => animation.cancel()
+);
+
+clawAssembly.getAnimations().forEach(
+    animation => animation.cancel()
+);
+
+clawCable.style.height = "30px";
+
+clawAssembly.style.transform = "translateX(-50%)";
 }
 
 // Mobile and mouse controls
@@ -827,3 +833,83 @@ document.addEventListener("keyup", event => {
 window.addEventListener("blur", stopClaw);
 
 clawGame.frame = requestAnimationFrame(updateClaw);
+// ===== MAGICAL FIREFLY WISH JAR =====
+
+const fireflyJar = document.getElementById("fireflyJar");
+
+const jarCork = document.getElementById("jarCork");
+
+const fireflyButtons =
+    document.querySelectorAll(".firefly");
+
+const fireflyHint =
+    document.getElementById("fireflyHint");
+
+const fireflyInstruction =
+    document.getElementById("fireflyInstruction");
+
+const fireflyWishResult =
+    document.getElementById("fireflyWishResult");
+
+let jarOpened = false;
+let fireflyWishUnlocked = false;
+
+// Open the jar
+
+jarCork.addEventListener("click", function () {
+
+    if (jarOpened) return;
+
+    jarOpened = true;
+
+    fireflyJar.classList.add("open");
+
+    fireflyHint.textContent =
+        "now tap one glowing light to catch your wish ✨";
+
+    fireflyInstruction.textContent =
+        "one little light is waiting just for you ♡";
+
+});
+
+// Catch one firefly
+
+fireflyButtons.forEach(function (firefly) {
+
+    firefly.addEventListener("click", function () {
+
+        if (!jarOpened || fireflyWishUnlocked) return;
+
+        fireflyWishUnlocked = true;
+
+        firefly.classList.add("selected");
+
+        fireflyJar.classList.add("wish-found");
+
+        fireflyButtons.forEach(button => {
+            button.disabled = true;
+        });
+
+        fireflyHint.textContent =
+            "your little wish has arrived ♡";
+
+        // Select one of the existing seven wishes
+
+        const randomIndex =
+            Math.floor(Math.random() * wishes.length);
+
+        wishMessage.textContent = wishes[randomIndex];
+
+        // Reveal the wish
+
+        setTimeout(function () {
+
+            fireflyWishResult.classList.remove("hidden");
+
+            finalBtn.classList.remove("hidden");
+
+        }, 650);
+
+    });
+
+});
