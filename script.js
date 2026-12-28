@@ -164,12 +164,12 @@ const gifts = [
         reward: "FOOD TREAT PASS"
     },
     {
-        icon: "☕",
-        title: "Your next coffee is on me!",
+        icon: "🎀",
+        title: "A little handmade gift from me!",
         message:
-            "YOU WON!! ☕😂 One coffee is officially on me! Unlimited random conversations, silly jokes and unnecessary gossip included. Don't forget to claim your treat! ♡",
-        reward: "COFFEE TREAT PASS"
-    },
+            "YOU WON!! 🎉💗 Something handmade with love is officially yours! A little something I'll create just for you. No spoilers, hehe! You'll get it when we meet! ♡",
+        reward: "HANDMADE GIFT PASS"
+    }
     {
         icon: "🎀",
         title: "A mystery surprise awaits!",
