@@ -169,7 +169,7 @@ const gifts = [
         message:
             "YOU WON!! 🎉💗 Something handmade with love is officially yours! A little something I'll create just for you. No spoilers, hehe! You'll get it when we meet! ♡",
         reward: "HANDMADE GIFT PASS"
-    }
+    },
     {
         icon: "🎀",
         title: "A mystery surprise awaits!",
