@@ -2230,7 +2230,7 @@ button {
 /* ===== GENTLE JAR FLOAT ===== */
 
 .firefly-jar {
-    animation: jarFloat 6s ease-in-out infinite;
+    transform: scale(0.9);
 }
 
 @keyframes jarFloat {
